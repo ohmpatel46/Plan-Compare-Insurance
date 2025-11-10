@@ -1,0 +1,63 @@
+/* Global Styles */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* CVS-like color palette */
+:root {
+  --primary-red: #DC143C;
+  --primary-red-dark: #B71C1C;
+  --neutral-gray: #616161;
+  --neutral-gray-light: #E0E0E0;
+  --neutral-gray-dark: #424242;
+  --success-green: #4CAF50;
+  --warning-orange: #FF9800;
+}
+
+/* Material theme customization */
+.mat-primary {
+  --mat-sidenav-container-background-color: #fafafa;
+}
+
+/* Utility classes */
+.full-width {
+  width: 100%;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+.mt-24 {
+  margin-top: 24px;
+}
+
+.mb-16 {
+  margin-bottom: 16px;
+}
+
+.p-16 {
+  padding: 16px;
+}
+
+/* Snackbar styles */
+.error-snackbar {
+  background-color: var(--primary-red) !important;
+  color: white !important;
+}
+
+.success-snackbar {
+  background-color: var(--success-green) !important;
+  color: white !important;
+}
+

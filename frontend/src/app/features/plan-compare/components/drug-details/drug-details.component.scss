@@ -1,0 +1,21 @@
+.drug-details-panel {
+  margin-top: 8px;
+  width: 100%;
+
+  .drug-table {
+    width: 100%;
+    font-size: 12px;
+    margin-top: 16px;
+
+    .covered {
+      color: var(--success-green);
+      font-weight: 500;
+    }
+
+    .not-covered {
+      color: var(--primary-red);
+      font-weight: 500;
+    }
+  }
+}
+

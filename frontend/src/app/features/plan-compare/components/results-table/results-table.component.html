@@ -1,0 +1,58 @@
+<mat-card class="results-table-card">
+  <mat-card-header>
+    <mat-card-title>Plan Comparison Details</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <table mat-table [dataSource]="allPlans" class="results-table">
+      <ng-container matColumnDef="planName">
+        <th mat-header-cell *matHeaderCellDef>Plan Name</th>
+        <td mat-cell *matCellDef="let plan">
+          <strong>{{ plan.planName }}</strong>
+          <span class="current-badge" *ngIf="plan.planId === currentPlan.planId">(Current)</span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="carrier">
+        <th mat-header-cell *matHeaderCellDef>Carrier</th>
+        <td mat-cell *matCellDef="let plan">{{ plan.carrier }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="planType">
+        <th mat-header-cell *matHeaderCellDef>Type</th>
+        <td mat-cell *matCellDef="let plan">{{ plan.planType }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="annualCost">
+        <th mat-header-cell *matHeaderCellDef>Annual Cost</th>
+        <td mat-cell *matCellDef="let plan">{{ formatCurrency(plan.annualCost) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="coveragePercentage">
+        <th mat-header-cell *matHeaderCellDef>Coverage %</th>
+        <td mat-cell *matCellDef="let plan">
+          <span [class.high-coverage]="plan.coveragePercentage >= 90"
+                [class.medium-coverage]="plan.coveragePercentage >= 70 && plan.coveragePercentage < 90"
+                [class.low-coverage]="plan.coveragePercentage < 70">
+            {{ formatPercentage(plan.coveragePercentage) }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="uncoveredCount">
+        <th mat-header-cell *matHeaderCellDef>Uncovered</th>
+        <td mat-cell *matCellDef="let plan">{{ plan.uncoveredDrugCount }} / {{ plan.totalDrugCount }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Details</th>
+        <td mat-cell *matCellDef="let plan">
+          <app-drug-details [plan]="plan"></app-drug-details>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let plan; columns: displayedColumns"></tr>
+    </table>
+  </mat-card-content>
+</mat-card>
+

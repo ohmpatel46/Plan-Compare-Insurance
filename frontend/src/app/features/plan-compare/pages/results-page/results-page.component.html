@@ -1,0 +1,53 @@
+<app-navigation-stepper></app-navigation-stepper>
+
+<div class="results-container">
+  <div class="results-header">
+    <div>
+      <h1>
+        <mat-icon>analytics</mat-icon>
+        Comparison Results
+      </h1>
+      <p class="employer-name" *ngIf="employerName">
+        <mat-icon>business</mat-icon>
+        {{ employerName }}
+      </p>
+    </div>
+    <button mat-raised-button color="primary" (click)="exportToCSV()" *ngIf="comparisonResponse">
+      <mat-icon>download</mat-icon>
+      Export CSV
+    </button>
+  </div>
+
+  <div class="loading-container" *ngIf="isLoading">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Generating comparison...</p>
+  </div>
+
+  <div class="error-container" *ngIf="errorMessage && !isLoading">
+    <mat-card>
+      <mat-card-content>
+        <mat-icon color="warn">error</mat-icon>
+        <h3>Unable to Load Comparison</h3>
+        <p>{{ errorMessage }}</p>
+        <button mat-raised-button color="primary" (click)="loadComparison()">
+          <mat-icon>refresh</mat-icon>
+          Retry
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div *ngIf="comparisonResponse && !isLoading && !errorMessage">
+    <app-summary-cards [comparisonResponse]="comparisonResponse"></app-summary-cards>
+    
+    <app-results-table
+      [currentPlan]="comparisonResponse.currentPlan"
+      [candidatePlans]="comparisonResponse.candidatePlans"
+    ></app-results-table>
+    
+    <app-cost-coverage-scatter [comparisonResponse]="comparisonResponse"></app-cost-coverage-scatter>
+    
+    <app-drug-heatmap [comparisonResponse]="comparisonResponse"></app-drug-heatmap>
+  </div>
+</div>
+

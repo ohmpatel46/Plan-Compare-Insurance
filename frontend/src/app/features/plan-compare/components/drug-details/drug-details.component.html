@@ -1,0 +1,61 @@
+<mat-expansion-panel class="drug-details-panel">
+  <mat-expansion-panel-header>
+    <mat-panel-title>
+      View Drug Details ({{ plan.drugDetails.length }} drugs)
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <table mat-table [dataSource]="plan.drugDetails" class="drug-table">
+    <ng-container matColumnDef="drugName">
+      <th mat-header-cell *matHeaderCellDef>Drug Name</th>
+      <td mat-cell *matCellDef="let detail">{{ detail.drugName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="quantity">
+      <th mat-header-cell *matHeaderCellDef>Qty</th>
+      <td mat-cell *matCellDef="let detail">{{ detail.quantity }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="members">
+      <th mat-header-cell *matHeaderCellDef>Members</th>
+      <td mat-cell *matCellDef="let detail">{{ detail.members }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="coverage">
+      <th mat-header-cell *matHeaderCellDef>Coverage</th>
+      <td mat-cell *matCellDef="let detail">
+        <span [class.covered]="detail.covered" [class.not-covered]="!detail.covered">
+          {{ getCoverageStatus(detail) }}
+        </span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="tier">
+      <th mat-header-cell *matHeaderCellDef>Tier</th>
+      <td mat-cell *matCellDef="let detail">{{ detail.tier || 'N/A' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="copay">
+      <th mat-header-cell *matHeaderCellDef>Copay</th>
+      <td mat-cell *matCellDef="let detail">
+        {{ detail.copay ? formatCurrency(detail.copay) : 'N/A' }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="coinsurance">
+      <th mat-header-cell *matHeaderCellDef>Coinsurance</th>
+      <td mat-cell *matCellDef="let detail">
+        {{ detail.coinsurance ? (detail.coinsurance * 100).toFixed(0) + '%' : 'N/A' }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="planCost">
+      <th mat-header-cell *matHeaderCellDef>Plan Cost</th>
+      <td mat-cell *matCellDef="let detail">{{ formatCurrency(detail.planCost) }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="['drugName', 'quantity', 'members', 'coverage', 'tier', 'copay', 'coinsurance', 'planCost']"></tr>
+    <tr mat-row *matRowDef="let detail; columns: ['drugName', 'quantity', 'members', 'coverage', 'tier', 'copay', 'coinsurance', 'planCost']"></tr>
+  </table>
+</mat-expansion-panel>
+

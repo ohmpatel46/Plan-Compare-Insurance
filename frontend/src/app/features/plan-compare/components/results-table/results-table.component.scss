@@ -1,0 +1,29 @@
+.results-table-card {
+  margin-top: 24px;
+
+  .results-table {
+    width: 100%;
+
+    .current-badge {
+      color: var(--primary-red);
+      font-size: 12px;
+      margin-left: 8px;
+    }
+
+    .high-coverage {
+      color: var(--success-green);
+      font-weight: 500;
+    }
+
+    .medium-coverage {
+      color: var(--warning-orange);
+      font-weight: 500;
+    }
+
+    .low-coverage {
+      color: var(--primary-red);
+      font-weight: 500;
+    }
+  }
+}
+

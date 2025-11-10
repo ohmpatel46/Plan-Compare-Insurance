@@ -1,0 +1,68 @@
+.upload-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.upload-card {
+  max-width: 600px;
+  width: 100%;
+
+  mat-card-header {
+    margin-bottom: 24px;
+
+    mat-card-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      color: var(--primary-red);
+    }
+  }
+
+  .file-upload-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0;
+
+    .file-button {
+      min-width: 180px;
+    }
+
+    .file-name {
+      color: var(--neutral-gray);
+      font-size: 14px;
+    }
+  }
+
+  .csv-format-info {
+    background-color: var(--neutral-gray-light);
+    padding: 16px;
+    border-radius: 4px;
+    margin: 24px 0;
+    font-size: 14px;
+
+    .example {
+      font-family: monospace;
+      color: var(--neutral-gray-dark);
+      margin-top: 8px;
+    }
+  }
+
+  .submit-button {
+    width: 100%;
+    margin-top: 24px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    .spinner {
+      display: inline-block;
+    }
+  }
+}
+

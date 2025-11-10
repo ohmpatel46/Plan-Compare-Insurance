@@ -1,0 +1,76 @@
+<app-navigation-stepper></app-navigation-stepper>
+
+<div class="select-container">
+  <mat-card class="select-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>compare_arrows</mat-icon>
+        Select Plans for Comparison
+      </mat-card-title>
+      <mat-card-subtitle>
+        Choose your current plan and one or more candidate plans to compare
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="selectForm" (ngSubmit)="onCompare()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Current Plan</mat-label>
+          <mat-select formControlName="currentPlanId">
+            <mat-option *ngFor="let plan of plans" [value]="plan.id">
+              {{ getPlanDisplayName(plan) }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>check_circle</mat-icon>
+          <mat-error *ngIf="selectForm.get('currentPlanId')?.hasError('required')">
+            Please select a current plan
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Candidate Plans</mat-label>
+          <mat-select formControlName="candidatePlanIds" multiple>
+            <mat-option *ngFor="let plan of plans" [value]="plan.id">
+              {{ getPlanDisplayName(plan) }}
+            </mat-option>
+          </mat-select>
+          <mat-icon matPrefix>search</mat-icon>
+          <mat-error *ngIf="selectForm.get('candidatePlanIds')?.hasError('required')">
+            Please select at least one candidate plan
+          </mat-error>
+          <mat-error *ngIf="selectForm.get('candidatePlanIds')?.hasError('minLength')">
+            Please select at least one candidate plan
+          </mat-error>
+        </mat-form-field>
+
+        <div class="selected-chips" *ngIf="selectForm.get('candidatePlanIds')?.value?.length > 0">
+          <mat-chip-set>
+            <mat-chip *ngFor="let planId of selectForm.get('candidatePlanIds')?.value" (removed)="removeCandidate(planId)">
+              {{ getPlanNameById(planId) }}
+              <button matChipRemove>
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </mat-chip>
+          </mat-chip-set>
+        </div>
+
+        <div class="loading-container" *ngIf="isLoading">
+          <mat-spinner diameter="40"></mat-spinner>
+          <p>Loading plans...</p>
+        </div>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="!selectForm.valid || isLoading"
+          class="compare-button"
+        >
+          <mat-icon>analytics</mat-icon>
+          Compare Plans
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+

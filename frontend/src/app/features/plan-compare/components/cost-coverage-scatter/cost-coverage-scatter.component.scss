@@ -1,0 +1,77 @@
+.scatter-container {
+  margin: 24px 0;
+  padding: 24px;
+  background-color: white;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-red);
+    margin: 0 0 8px 0;
+
+    mat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .subtitle {
+    color: var(--neutral-gray);
+    margin: 0 0 16px 0;
+    font-size: 14px;
+  }
+
+  .chart-wrapper {
+    position: relative;
+    height: 550px;
+    margin-bottom: 16px;
+    padding-top: 8px;
+
+    canvas {
+      max-height: 100%;
+    }
+  }
+
+  .chart-legend {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 16px;
+    border-top: 1px solid var(--neutral-gray-light);
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+
+      .legend-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        display: inline-block;
+
+        &.current {
+          background-color: rgba(198, 40, 40, 1);
+        }
+
+        &.candidate {
+          background-color: rgba(33, 150, 243, 1);
+        }
+
+        &.best-value {
+          background-color: rgba(76, 175, 80, 1);
+        }
+
+        &.best-coverage {
+          background-color: rgba(255, 152, 0, 1);
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,25 @@
+<div class="navigation-stepper">
+  <div class="stepper-container">
+    <div 
+      *ngFor="let step of steps; let i = index; let isLast = last" 
+      class="step-wrapper">
+      <div 
+        class="step-item"
+        [class.active]="i === currentStep"
+        [class.completed]="isStepCompleted(i)"
+        [class.disabled]="!isStepAccessible(i)"
+        (click)="navigateToStep(i)">
+        <div class="step-number">
+          <mat-icon *ngIf="isStepCompleted(i)">check</mat-icon>
+          <span *ngIf="!isStepCompleted(i)">{{ i + 1 }}</span>
+        </div>
+        <div class="step-content">
+          <mat-icon class="step-icon">{{ step.icon }}</mat-icon>
+          <span class="step-label">{{ step.label }}</span>
+        </div>
+      </div>
+      <div class="step-connector" *ngIf="!isLast" [class.completed]="isStepCompleted(i)"></div>
+    </div>
+  </div>
+</div>
+

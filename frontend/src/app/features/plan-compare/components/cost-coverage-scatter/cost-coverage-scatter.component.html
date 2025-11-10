@@ -1,0 +1,27 @@
+<div class="scatter-container" *ngIf="comparisonResponse">
+  <h3>
+    <mat-icon>bar_chart</mat-icon>
+    Cost Per Member Per Month (PMPM)
+  </h3>
+  <p class="subtitle">Compare monthly cost per member across all plans</p>
+
+  <div class="chart-wrapper">
+    <canvas #chartCanvas></canvas>
+  </div>
+
+  <div class="chart-legend">
+    <div class="legend-item">
+      <span class="legend-dot current"></span>
+      <span>Current Plan</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-dot candidate"></span>
+      <span>Candidate Plans</span>
+    </div>
+    <div class="legend-item" *ngIf="comparisonResponse.bestValuePlanName !== comparisonResponse.currentPlan.planName">
+      <span class="legend-dot best-value"></span>
+      <span>Best Value (Lowest PMPM)</span>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,46 @@
+<div class="summary-cards">
+  <mat-card class="summary-card best-value">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>attach_money</mat-icon>
+        Best Value Plan
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="card-value">{{ bestValuePlan.planName }}</div>
+      <div class="card-detail">Annual Cost: ${{ bestValuePlan.annualCost.toFixed(2) }}</div>
+      <div class="card-detail" *ngIf="savingsVsCurrent > 0">
+        Savings vs Current: ${{ savingsVsCurrent.toFixed(2) }}
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="summary-card best-coverage">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>check_circle</mat-icon>
+        Best Coverage Match
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="card-value">{{ bestCoveragePlan.planName }}</div>
+      <div class="card-detail">Coverage: {{ bestCoveragePlan.coveragePercentage.toFixed(1) }}%</div>
+      <div class="card-detail">Uncovered: {{ bestCoveragePlan.uncoveredDrugCount }} drugs</div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="summary-card current-plan">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>info</mat-icon>
+        Current Plan
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="card-value">{{ comparisonResponse.currentPlan.planName }}</div>
+      <div class="card-detail">Annual Cost: ${{ comparisonResponse.currentPlan.annualCost.toFixed(2) }}</div>
+      <div class="card-detail">Coverage: {{ comparisonResponse.currentPlan.coveragePercentage.toFixed(1) }}%</div>
+    </mat-card-content>
+  </mat-card>
+</div>
+

@@ -1,0 +1,59 @@
+<div class="heatmap-container" *ngIf="comparisonResponse && allDrugs.length > 0">
+  <h3>
+    <mat-icon>grid_on</mat-icon>
+    Drug Coverage Heatmap
+  </h3>
+  <p class="subtitle">Coverage status for each drug across all plans</p>
+
+  <div class="heatmap-wrapper">
+    <table class="heatmap-table">
+      <thead>
+        <tr>
+          <th class="drug-column">Drug</th>
+          <th *ngFor="let plan of allPlans" [title]="plan.planName">
+            {{ plan.planName }}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let drug of allDrugs">
+          <td class="drug-name">{{ drug }}</td>
+          <td 
+            *ngFor="let plan of allPlans"
+            [class]="getCellClass(getCoverageStatus(drug, plan.planId))"
+            [title]="getCellTooltip(getCoverageStatus(drug, plan.planId), plan.planName, drug)">
+            <div class="cell-content">
+              <mat-icon *ngIf="getCoverageStatus(drug, plan.planId)?.covered">check_circle</mat-icon>
+              <mat-icon *ngIf="getCoverageStatus(drug, plan.planId) && !getCoverageStatus(drug, plan.planId)?.covered">cancel</mat-icon>
+              <span class="tier-badge" *ngIf="getCoverageStatus(drug, plan.planId)?.tier && getCoverageStatus(drug, plan.planId)?.tier !== 99">
+                T{{ getCoverageStatus(drug, plan.planId)?.tier }}
+              </span>
+              <span class="restriction-badge" *ngIf="getCoverageStatus(drug, plan.planId)?.priorAuthorization">PA</span>
+              <span class="restriction-badge" *ngIf="getCoverageStatus(drug, plan.planId)?.stepTherapy">ST</span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <span class="legend-color cell-covered"></span>
+      <span>Covered</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-color cell-restricted"></span>
+      <span>Covered (PA/ST Required)</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-color cell-not-covered"></span>
+      <span>Not Covered</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-color cell-unknown"></span>
+      <span>No Data</span>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,70 @@
+<app-navigation-stepper></app-navigation-stepper>
+
+<div class="upload-container">
+  <mat-card class="upload-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>cloud_upload</mat-icon>
+        Upload Utilization Data
+      </mat-card-title>
+      <mat-card-subtitle>
+        Upload a CSV file containing drug utilization data for your employer
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="uploadForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Employer Name</mat-label>
+          <input matInput formControlName="employerName" placeholder="Enter employer name">
+          <mat-icon matPrefix>business</mat-icon>
+          <mat-error *ngIf="uploadForm.get('employerName')?.hasError('required')">
+            Employer name is required
+          </mat-error>
+        </mat-form-field>
+
+        <div class="file-upload-section">
+          <input
+            type="file"
+            #fileInput
+            accept=".csv"
+            (change)="onFileSelected($event)"
+            style="display: none"
+          />
+          <button
+            type="button"
+            mat-raised-button
+            color="primary"
+            (click)="fileInput.click()"
+            class="file-button"
+          >
+            <mat-icon>attach_file</mat-icon>
+            Choose CSV File
+          </button>
+          <span class="file-name" *ngIf="selectedFile">
+            {{ selectedFile.name }}
+          </span>
+        </div>
+
+        <div class="csv-format-info">
+          <p><strong>CSV Format:</strong></p>
+          <p>DrugName, Qty, Members, CashPrice</p>
+          <p class="example">Example: Lisinopril 10mg, 120, 45, 15.50</p>
+        </div>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="!uploadForm.valid || isUploading"
+          class="submit-button"
+        >
+          <mat-spinner diameter="20" *ngIf="isUploading" class="spinner"></mat-spinner>
+          <span *ngIf="!isUploading">Upload & Continue</span>
+          <span *ngIf="isUploading">Uploading...</span>
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+
